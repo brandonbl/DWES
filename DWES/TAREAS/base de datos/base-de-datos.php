@@ -1,0 +1,38 @@
+<?php
+    //Conexion a la base de datos
+    // 1 Servidor
+    $servename = "localhost";
+    // 2 Usuario
+    $username = "root";
+    // 3 Contraseña
+    $password = "";
+    // 4 Nombre de la base de datos
+    $dbname = "mi_base_de_datos";
+    // 5 Crear la conexión
+
+    try{
+        $conn = new mysqli($servename, $username, $password, $dbname);
+        //check connection
+        if ($conn->connect_error) {
+            throw new Exception("Connection failed: " . $conn->connect_error);
+        }
+        echo "conexión exitosa a la base de datos";
+    } catch (Exception $e) {
+        echo "Error: " . $e->getMessage();
+    }
+
+    try{
+        $conn = new PDO("mysql:host=$servename;dbname=$dbname", $username, $password);
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        echo "conexión exitosa a la base de datos";
+    } catch(PDOException $e) {
+        echo "Error: " . $e->getMessage();
+    }
+
+    // 6 Cerrar la conexión
+    //programacion estructurada
+    mysqli_close($conn);
+    //programacion orientada a objetos
+    $conn->close();
+
+
